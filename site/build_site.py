@@ -485,6 +485,8 @@ def build(skill=SKILL, out=None):
     skill_html = ('<p class="note">Source and issues: <a href="%s">%s</a></p>\n' % (REPO_URL, REPO_URL)) + skill_html
     files["skill.html"] = page("Read the skill", skill_html, rows, 0, "skill")
 
+    add_citation(files)
+
     forb = load_forbidden(skill / "site" / "forbidden.txt")
     if forb is None:
         print("site/forbidden.txt not found: skipping the forbidden-string check")
@@ -509,6 +511,27 @@ def build(skill=SKILL, out=None):
             r["slug"], r["num"], r["plain"], PICTURE_WHAT[r["num"]], PICTURE_APPS[r["num"]]))
     (skill / "site" / "pictures" / "NEEDED.md").write_text("\n".join(needed) + "\n", encoding="utf-8")
     return sorted(files)
+
+
+SITE_URL = "https://techczech.github.io/app-design-elements/"
+SITE_NAME = "App design elements"
+
+
+def add_citation(files):
+    """Element 16 (web-design-elements): every page saves as one Zotero web page item."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "kit"))
+    from citation import citation_head
+    for rel, text in list(files.items()):
+        if not rel.endswith(".html") or "</head>" not in text:
+            continue
+        m = re.search(r"<title>(.*?) - App design elements</title>", text)
+        title = html.unescape(m.group(1)) if m else SITE_NAME
+        if title == "Home":
+            title = SITE_NAME
+        url = SITE_URL + ("" if rel == "index.html" else rel)
+        head = ('<link rel="canonical" href="%s">\n' % html.escape(url) +
+                citation_head({"title": title, "url": url, "site": SITE_NAME, "authors": ["Dominik Lukeš"]}))
+        files[rel] = text.replace("</head>", head + "\n</head>", 1)
 
 
 def main():
