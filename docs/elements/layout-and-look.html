@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout and look - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/layout-and-look.html">
+<meta name="citation_title" content="Layout and look">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/layout-and-look.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Layout and look">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Layout and look">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/layout-and-look.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,10 +46,11 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>14. Layout and look</h1>
-<p class="rule">Each app looks like a Mac application, not a website: light by default with dark as an option, clearly separated panels, real icons, designed buttons, lists you can search and sort, and empty space on the left rather than the right.</p>
+<p class="rule">Each app looks like a Mac application, not a website: the system theme by default and light when there is no system preference, clearly separated panels, real icons, designed buttons, lists you can search and sort, and empty space on the left rather than the right.</p>
 <h2 class="detail">The rule in detail</h2>
 <h2>Layout</h2>
 <ul><li><strong>Application, not website:</strong> panels, splitters, toolbars, panel-local scrolling, tool density. No hero sections or page rhythm.</li><li><strong>Follow the system theme; light when there is no signal.</strong> Never default to dark. Offer System, Light and Dark in Settings.</li><li><strong>Bounded sections:</strong> panels separated by real contrast steps (stage → surface → row) and solid section header bars, not hairlines inside a narrow luminance band. The primary panel gets visible emphasis.</li><li><strong>Two scan axes:</strong> left→right is the reading axis (depth, may run to two lines); top→bottom is the scanning axis (short rows, strong rhythm). A scannable list is narrow enough that a row reads without a horizontal journey; never title far left and status 700px away at the right edge.</li><li><strong>70/30 default</strong> for dashboards and mixed surfaces: ~70% for what earns depth, ~30% for what needs attention only sometimes. Primary work goes where the eye should settle (left); a TOC or rail goes left because the eye leaves it for the read on the right.</li><li><strong>Negative space on the left</strong>, never a trailing void on the right.</li></ul>
@@ -44,5 +60,6 @@
 <ul><li>Multi-option rounds carry a large identity badge (letter in a green rectangle, top-left) so options can be named when opened out of order; confirm a pick by name as well as letter.</li></ul>
 <p class="note">Related elements from the same reference: <a href="empty-loading-and-error-screens.html">Empty, loading and error screens</a>, <a href="plain-wording.html">Plain wording</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

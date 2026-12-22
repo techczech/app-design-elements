@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/getting-started.html">
+<meta name="citation_title" content="Getting started">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/getting-started.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Getting started">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Getting started">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/getting-started.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,14 +46,16 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>12. Getting started</h1>
-<p class="rule">A Get started button that removes itself once you have used it, an example project that teaches the commands one task at a time, and a section explaining how the app works.</p>
+<p class="rule">Open the example project to learn the commands one task at a time. Get started changes to Remove example. Removing the example removes the button. You can also hide it before opening the example. Help explains how the app works.</p>
 <h2 class="detail">The rule in detail</h2>
 <h2>Onboarding is temporary</h2>
 <ul><li><strong>Get started button lifecycle:</strong> a Get started button in the title bar, left of search, opens the Get started page. Once the example project has been opened it becomes <strong>Remove example</strong>. Removing the example removes the button for good; a Hide option covers someone who never opens it. Afterwards Get started is reached from Settings (with "Show the button again"), the palette and the Help menu.</li><li><strong>Example project</strong> teaches commands as <strong>task chapters</strong> (what you want to do, then the keys), with a count of which chapters have been tried.</li><li><strong>How this app works:</strong> a section explaining what makes the app different — how its files and folders work, how its agents work, features that are hard to discover, and integrations it depends on. Literal statements of fact, never slogans.</li><li>Nothing about onboarding lives permanently on a dashboard, in a status bar or inside content.</li></ul>
 <p class="note">Related elements from the same reference: <a href="help-where-you-are.html">Help where you are</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

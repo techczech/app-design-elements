@@ -1,6 +1,6 @@
 # Commands, keyboard and menus (elements 1–9)
 
-Summary for design and review. The deep reference — modifier families, collision ladder, failure signatures, verification — is the `keyboard-and-commands` skill; load it before changing any chord, command or menu.
+Before changing a shortcut, command or menu, check the registry, reserved chords and menu rules below. Check for collisions and verify each effective shortcut after rebinding.
 
 ## Registry
 
@@ -14,7 +14,7 @@ Summary for design and review. The deep reference — modifier families, collisi
 - Complete command surface, not a search over a subset.
 - Shows each command's effective chord.
 - `⌘⇧,` rebinds the highlighted command in place.
-- **Visible purpose groups and core-first discovery (Dominik 2026-11-03):** every command belongs to a named user purpose, and the palette shows those headings in browse and search. Broad “read aloud” intent puts Start reading aloud before skip/speed adjustments; an explicit speed or skip query honours that specific intent. Roles are state-aware, grouping comes from registry metadata, and unavailable commands remain honest. Full pattern and acceptance: `command-purpose-and-priority.md`. Existing-app implementation remains open.
+- **Visible purpose groups and core-first discovery:** every command belongs to a named user purpose, and the palette shows those headings in browse and search. Broad “read aloud” intent puts Start reading aloud before skip/speed adjustments; an explicit speed or skip query honours that specific intent. Roles are state-aware, grouping comes from registry metadata, and unavailable commands remain honest. Full pattern and acceptance: `command-purpose-and-priority.md`.
 
 ## Reserved chords
 

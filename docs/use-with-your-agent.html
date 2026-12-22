@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use with your agent - App design elements</title>
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/use-with-your-agent.html">
+<meta name="citation_title" content="Use with your agent">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/use-with-your-agent.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Use with your agent">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Use with your agent">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/use-with-your-agent.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,15 +46,17 @@
 <div class="nav-h">More</div>
 <a href="use-with-your-agent.html" aria-current="page">Use with your agent</a>
 <a href="skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>Use these elements with your own agent</h1>
-<p>This whole site is also published as an agent skill: a SKILL.md file with reference files, in the GitHub repository github.com/techczech/app-design-elements. The skill lists the sixteen elements, the three properties and the tests every app carries. The reference files hold the detail for each element, including the Settings design and the rules for letting an agent use an app.</p>
+<p>This guide covers the original 16 elements. The <a href="https://github.com/techczech/app-design-elements/blob/main/SKILL.md">current skill</a> lists 23. The <a href="https://github.com/techczech/app-design-elements">repository</a> includes the skill and its reference files. The reference files hold the detail for each element, including the Settings design and the rules for letting an agent use an app.</p>
 <p>To use it:</p>
 <ol><li>Download or clone the repository.</li><li>Put the folder where your agent reads skills. For Claude Code that is <code>~/.claude/skills/</code>. For any other agent, point it at SKILL.md.</li><li>Ask the agent to design, build, review or retrofit an app against it.</li></ol>
 <p>For a new app, the skill asks for every element from the first release. For an existing app, it asks for an element to be adopted fully the next time that part of the app is being worked on, with no partial adoption.</p>
-<p>At each release, use the release-check table. Walk the sixteen elements and record each one as met, not applicable (with a reason) or failing. A failing element that applies to every app blocks calling the release done.</p>
-<p>Because letting an agent use the app is one of the elements, an app built this way can also be operated by your agent, through the same actions the interface uses and a command line for settings.</p>
+<p>At each release, use the release-check table. Walk all 23 elements in the current skill and record each one as met, not applicable (with a reason) or failing. A failing element that applies to every app blocks calling the release done.</p>
+<p>Because letting an agent use the app is one of the elements, an app built this way can also be operated by your agent, through the same actions the interface uses and a command line for ordinary settings. For accounts, the agent can check only the connection state.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

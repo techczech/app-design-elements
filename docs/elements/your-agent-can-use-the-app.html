@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your agent can use the app - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/your-agent-can-use-the-app.html">
+<meta name="citation_title" content="Your agent can use the app">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/your-agent-can-use-the-app.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Your agent can use the app">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Your agent can use the app">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/your-agent-can-use-the-app.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,18 +46,20 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>11. Your agent can use the app</h1>
-<p class="rule">Whatever an app can do with your content, an AI agent can do through the same actions the interface uses, and it can read and change settings from the command line, with each change recorded in the same list you see.</p>
+<p class="rule">Whatever an app can do with your content, an AI agent can do through the same actions the interface uses, and it can read and change ordinary settings from the command line, with each change recorded in the same list you see.</p>
 <h2 class="detail">The rule in detail</h2>
 <h2>The content-verb law</h2>
 <p>If the app can do it with content, the agent can do it. An app feature operating on content that the agent cannot operate is the same defect class as a click target without a keyboard route.</p>
 <ul><li>Every content operation is a <strong>typed, headless verb</strong>: one implementation, the UI is one caller, the agent another.</li><li>The command registry classifies every command: content / view / settings / chrome. Every content command maps to a verb, enforced by the app's own tests. Chrome exclusions carry a declared reason (<code>ui-navigation</code>, <code>presentation</code>, <code>duplicate-of</code>).</li><li><strong>Posture floor per verb:</strong> reversible → direct, recorded, undoable; substantive rewrite → proposal (diff, accept/reject); destructive or externally irreversible → approval plus an execution journal. The request's intent may raise the gate ("suggest…" returns a proposal), never lower it.</li><li>Every feature design includes a verb table: verb, typed inputs, posture floor, context contribution. An agent journey is written only when the agent is a primary user of the feature.</li></ul>
 <h2>Settings</h2>
-<ul><li>Read and change through a command-line path (<code>&lt;app&gt; settings …</code>, <code>--json</code>), through the same store and the same changelog, marked as agent changes.</li><li>A CLI is not a back door: it goes through the same validation and recording as the UI.</li></ul>
+<ul><li>Read and change ordinary settings through a command-line path (<code>&lt;app&gt; settings …</code>, <code>--json</code>), through the same store and the same changelog, marked as agent changes.</li><li>Use the same validation and recording as the UI. For accounts, report only the connection state. Never pass a secret value in CLI arguments or return one in JSON. Reject generic set and reset operations for secret fields.</li><li>Agents cannot change their own permissions. Each change requires human approval in Settings. Exclude permissions from generic writes, resets, Undo and imports.</li></ul>
 <h2>Discoverability</h2>
 <p>The agent's operation list is generated from the registry and the verb inventory, like the palette, so an agent can discover what the app can do without reading its code.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

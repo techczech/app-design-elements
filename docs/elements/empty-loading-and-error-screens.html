@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Empty, loading and error screens - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/empty-loading-and-error-screens.html">
+<meta name="citation_title" content="Empty, loading and error screens">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/empty-loading-and-error-screens.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Empty, loading and error screens">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Empty, loading and error screens">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/empty-loading-and-error-screens.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,8 +46,9 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>15. Empty, loading and error screens</h1>
 <p class="rule">Every screen has a designed look for being empty, loading, refused, in the middle of an operation, finished or in error; an error says in plain words what went wrong and what you can do next.</p>
 <h2 class="detail">The rule in detail</h2>
@@ -40,5 +56,6 @@
 <ul><li>Every surface is designed in each state it can be in: present, empty, loading, refused, mid-operation, finished, error — including the state where the thing is absent.</li><li>Errors are human-readable with a recovery action; never raw exception text, model ids or config values as chrome.</li></ul>
 <p class="note">Related elements from the same reference: <a href="layout-and-look.html">Layout and look</a>, <a href="plain-wording.html">Plain wording</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

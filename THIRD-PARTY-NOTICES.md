@@ -18,8 +18,13 @@ App Design Elements is maintained by Dominik Lukeš. The external works below in
 | [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), Vercel Labs | `434b7f91364665f2f733b310ec54809bf8f37937` | Visible focus, avoiding obscured focus, meaningful control names and overflow checks in desktop review. | Independently worded checks; no full rule corpus copied. |
 | [agent-skills](https://github.com/mblode/agent-skills), Matthew Blode | `391508702523088f564fecfdd95ce76304efb117` | Separating source inference from measured results and matching a clearing check to the original trigger in Evidence-led desktop review. | Methodological learning; no browser probes or implementation copied. |
 | [winappCli WinUI skills](https://github.com/microsoft/winappCli/tree/444d93ce4107608816292395b494da09f0419426/plugins/winui/agent-plugin/skills), Microsoft Corporation and Contributors | `444d93ce4107608816292395b494da09f0419426` | Preserve the actual framework, use platform-specific controls and verify APIs against the actual project. | Integration and review criteria; the unchanged external skills are installed separately. |
+| [LLM UI smells catalogue](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb), birep | Gist `bb865b2799d3f86d55fde62d7911afbb`, revision unrecorded | Patterns to recognise in interface copy, colour and layout in [UI smells](references/ui-smells.md). | Catalogue consulted alongside Impeccable and Dominik Lukeš’s design requirements. |
 
 The specific requirement to show a purpose for every command, distinguish core from supplementary commands, and prioritise Start reading aloud for broad task intent came from Dominik's own request. It is not represented as an imported ranking algorithm. Likewise, the two-top-bar rule and supplied overlap examples originate in his requirements and observations.
+
+## Settings mockup icons
+
+The [source mockup](design/2026-10-19-settings-locked/settings-window-locked-mockup.html) and [guide copy](docs/settings-mockup.html) load [Lucide 0.460.0](https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js) from unpkg at runtime. The screenshots also show these icons. Credit goes to the Lucide contributors and the original Feather authors. See the [upstream licence and credits](https://unpkg.com/lucide@0.460.0/LICENSE). The script is not bundled. Both copies can display the frames without the icons when the script is unavailable.
 
 ## Platform documentation and other reading
 

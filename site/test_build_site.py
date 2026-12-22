@@ -14,7 +14,9 @@ SENTINEL = "PRIVATE-SENTINEL-8841"
 def copy_skill(dst):
     src = b.SKILL
     dst = Path(dst)
-    for rel in ["SKILL.md", "references", "design", "site/content", "site/pictures", "site/forbidden.txt"]:
+    for rel in ["SKILL.md", "design/2026-10-19-settings-locked", "site/content", "site/pictures", "site/forbidden.txt"] + [
+            "references/" + name + ".md" for name in ("commands-and-keyboard", "settings", "agent-access",
+                                                      "onboarding-and-help", "layout-and-visual")]:
         s = src / rel
         if not s.exists():
             continue
@@ -34,9 +36,11 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.skill = copy_skill(self.tmp / "skill")
 
-    def test_table_has_16_rows(self):
-        rows = b.parse_elements((b.SKILL / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertEqual(len(rows), 16)
+    def test_current_skill_and_guide_inventory(self):
+        current = b.parse_elements((self.skill / "SKILL.md").read_text(encoding="utf-8"))
+        rows = b.parse_elements((self.skill / "site/content/guide-16/guide.md").read_text(encoding="utf-8"))
+        self.assertEqual([r["num"] for r in current], list(range(1, 24)))
+        self.assertEqual(rows, current[:16])
         self.assertEqual([r["num"] for r in rows], list(range(1, 17)))
         self.assertTrue(all(r["ref"].startswith("references/") for r in rows))
 
@@ -75,11 +79,52 @@ class BuildTests(unittest.TestCase):
     def test_forbidden_string_fails_build(self):
         forbidden = b.load_forbidden(self.skill / 'site' / 'forbidden.txt')
         if forbidden is None:
-            self.skipTest("site/forbidden.txt absent (public repo)")
+            forbidden = [SENTINEL]
+            (self.skill / "site/forbidden.txt").write_text(SENTINEL + "\n", encoding="utf-8")
         for bad in ["see %s" % f for f in forbidden] + [f.upper() for f in forbidden]:
             (self.skill / "site/content/home.md").write_text("# Home\n\n%s\n" % bad, encoding="utf-8")
             with self.assertRaises(b.BuildError, msg=bad):
                 b.build(self.skill, self.tmp / "out2")
+
+    def test_refresh_matches_clean_build_and_preserves_scope(self):
+        output = self.skill / "docs"
+        self.assertFalse(output.exists())
+        b.build(self.skill)
+        def snapshot():
+            return {f.relative_to(output): f.read_bytes() for f in output.rglob("*") if f.is_file()}
+        clean = snapshot()
+        self.assertEqual(len(clean), 27)
+        for name in ("index.html", "use-with-your-agent.html", "skill.html"):
+            page = (output / name).read_text(encoding="utf-8")
+            self.assertIn("original 16 elements", page)
+            self.assertIn("lists 23", page)
+            self.assertIn(b.REPO_URL + "/blob/main/SKILL.md", page)
+        for name in ("index.html", "skill.html"):
+            listing = (output / name).read_text(encoding="utf-8")
+            self.assertEqual(listing.count('<td data-column="#">'), 16)
+            self.assertNotIn('<td data-column="#">17</td>', listing)
+        page = output / "use-with-your-agent.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("lists 23", "lists 16"), encoding="utf-8")
+        b.refresh_docs(self.skill)
+        self.assertEqual(snapshot(), clean)
+        b.refresh_docs(self.skill)
+        self.assertEqual(snapshot(), clean)
+        page.write_text(page.read_text(encoding="utf-8").replace('href="settings.html"', 'href="unexpected.html"'), encoding="utf-8")
+        changed = snapshot()
+        with self.assertRaises(b.BuildError):
+            b.refresh_docs(self.skill)
+        self.assertEqual(snapshot(), changed)
+
+    def test_unexpected_current_inventory_does_not_replace_docs(self):
+        b.build(self.skill)
+        page = self.skill / "docs/index.html"
+        before = page.read_bytes()
+        skill = self.skill / "SKILL.md"
+        skill.write_text(skill.read_text(encoding="utf-8").replace("| 23 |", "| 24 |"), encoding="utf-8")
+        for run in (b.build, b.refresh_docs):
+            with self.assertRaises(b.BuildError):
+                run(self.skill)
+            self.assertEqual(page.read_bytes(), before)
 
     def test_deterministic(self):
         a, c = self.tmp / "a", self.tmp / "c"
@@ -105,15 +150,37 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((o / n).exists(), n)
         self.assertEqual(len(list((o / "elements").glob("*.html"))), 15)
 
+    def test_permission_examples_and_reset_scope(self):
+        out = self.tmp / "o"
+        b.build(self.skill, out)
+        for path in (self.skill / b.MOCKUP_REL, out / "settings-mockup.html"):
+            mockup = path.read_text(encoding="utf-8")
+            rows = re.findall(r"\{k:'permissions\.[^}]+\}", mockup)
+            self.assertEqual(len(rows), 4)
+            for row in rows:
+                self.assertIn("t:'permission'", row)
+                self.assertNotIn("t:'toggle'", row)
+            self.assertIn("you must approve each change", mockup)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        history = (out / "settings-history.html").read_text(encoding="utf-8")
+        self.assertIn("reset ordinary settings to their defaults", home)
+        self.assertIn("Reset restores an ordinary setting to its default", history)
+        self.assertIn("Undo restores the value it had just before the change", history)
+
     def test_settings_history_page_and_images(self):
         out = self.tmp / "o"
         b.build(self.skill, out)
         page = out / "settings-history.html"
         self.assertTrue(page.exists())
         imgs = re.findall(r'<img src="([^"]+)"', page.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(imgs), 4)
-        for i in imgs:
-            self.assertTrue((out / i).is_file(), i)
+        source = self.skill / "site/content/settings-history.md"
+        paths = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", source.read_text(encoding="utf-8"))
+        self.assertEqual(len(paths), 4)
+        self.assertEqual(imgs, ["images/" + Path(p).name for p in paths])
+        for path, image in zip(paths, imgs):
+            original = (source.parent / path).resolve()
+            self.assertEqual(original.parent, self.skill / "design/2026-10-19-settings-locked/screenshots")
+            self.assertEqual(original.read_bytes(), (out / image).read_bytes())
         self.assertIn("settings-history.html", (out / "settings.html").read_text(encoding="utf-8"))
         self.assertIn("settings-history.html", (out / "index.html").read_text(encoding="utf-8"))
 

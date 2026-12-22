@@ -11,8 +11,9 @@ If the app can do it with content, the agent can do it. An app feature operating
 
 ## Settings
 
-- Read and change through a command-line path (`<app> settings …`, `--json`), through the same store and the same changelog, marked as agent changes.
-- A CLI is not a back door: it goes through the same validation and recording as the UI.
+- Read and change ordinary settings through a command-line path (`<app> settings …`, `--json`), through the same store and the same changelog, marked as agent changes.
+- Use the same validation and recording as the UI. For accounts, report only the connection state. Never pass a secret value in CLI arguments or return one in JSON. Reject generic set and reset operations for secret fields.
+- Agents cannot change their own permissions. Each change requires human approval in Settings. Exclude permissions from generic writes, resets, Undo and imports.
 
 ## Discoverability
 

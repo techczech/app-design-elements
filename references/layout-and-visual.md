@@ -102,8 +102,8 @@ A container establishes a meaningful relationship between content or controls. S
 
 ## Web platform basics in the renderer
 
-An Electron renderer is a web page, so the web basics apply. Rules and code live in `web-design-elements` (`references/motion-and-focus.md`, `references/safe-rendering-and-storage.md`); read them, do not copy them here.
+An Electron renderer is a web page. Apply the following checks even when a separate web design guide is unavailable.
 
 - **Motion:** animation and JS-driven smooth scrolling run only when `prefers-reduced-motion` is not `reduce`.
 - **Accessibility floor:** a visible `:focus-visible` style, `forced-colors` fallbacks where tint carries meaning, font sizes in `rem`.
-- **Safe rendering:** render user-typed or imported text with `textContent`; sanitise imported HTML. In Electron an injection can reach IPC and the filesystem, so this matters more than on the web. Storage is optional and wrapped in try/catch.
+- **Safe rendering:** render user-typed or imported text with `textContent`; sanitise imported HTML. In Electron an injection can reach IPC and the filesystem, so this matters more than on the web. Guard both access to browser storage and every read or write. If storage is unavailable, keep changes in memory and tell the person what will be lost when the window closes.

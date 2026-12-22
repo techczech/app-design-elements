@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac menu bar - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/mac-menu-bar.html">
+<meta name="citation_title" content="Mac menu bar">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/mac-menu-bar.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Mac menu bar">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Mac menu bar">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/mac-menu-bar.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,8 +46,9 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>6. Mac menu bar</h1>
 <p class="rule">Built from the same list of commands, with the current shortcut beside each item, in the same order in every app: the app's own menu (with Settings…), Edit, View, the app's menus, Window and Help.</p>
 <h2 class="detail">The rule in detail</h2>
@@ -40,5 +56,6 @@
 <ul><li>Generated from the registry. Every command except small repeat/movement keys marked <code>noMenu</code> with a reason.</li><li>Menu items display the effective chord (overrides included); rebuild on rebind; display-only accelerators so dispatch stays with the registry.</li><li>Fixed frame: <strong>App</strong> (About, Settings… <code>⌘,</code>, Quit) · <strong>Edit</strong> (standard roles) · <strong>View</strong> · app menus named by task · <strong>Window</strong> · <strong>Help</strong> (cheat sheet <code>⌘/</code>, Get started, How this app works).</li><li>Unavailable commands appear disabled, not missing.</li><li>Swift: same rule through <code>.commands</code> generated from the command table.</li></ul>
 <p class="note">Related elements from the same reference: <a href="list-of-all-commands.html">List of all commands</a>, <a href="command-palette.html">Command palette ⌘⇧P</a>, <a href="keyboard-shortcuts-every-app-keeps-the-same.html">Keyboard shortcuts every app keeps the same</a>, <a href="a-key-for-every-button-and-keys-you-can-change.html">A key for every button, and keys you can change</a>, <a href="shortcut-cheat-sheet.html">Shortcut cheat sheet ⌘/</a>, <a href="actions-for-what-you-have-selected.html">Actions for what you have selected ⌘K</a>, <a href="switcher-and-preview-panel.html">Switcher ⌘⇧K and preview panel ⌘P</a>, <a href="find-and-search.html">Find and search</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switcher ⌘⇧K and preview panel ⌘P - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/switcher-and-preview-panel.html">
+<meta name="citation_title" content="Switcher ⌘⇧K and preview panel ⌘P">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/switcher-and-preview-panel.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Switcher ⌘⇧K and preview panel ⌘P">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Switcher ⌘⇧K and preview panel ⌘P">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/switcher-and-preview-panel.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,15 +46,17 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>8. Switcher ⌘⇧K and preview panel ⌘P</h1>
 <p class="rule">Included only in apps where the work needs a quick way to jump between things or to look at one in detail.</p>
 <h2 class="detail">The rule in detail</h2>
 <h2>Reserved chords</h2>
-<table><thead><tr><th>Chord</th><th>Surface</th><th>Tier</th></tr></thead><tbody><tr><td><code>⌘⇧P</code></td><td>Command palette</td><td>always</td></tr><tr><td><code>⌘K</code></td><td>Contextual actions on the selection</td><td>always</td></tr><tr><td><code>⌘,</code></td><td>Settings</td><td>always</td></tr><tr><td><code>⌘/</code></td><td>Cheat sheet, works while typing</td><td>always</td></tr><tr><td><code>⌘⇧,</code></td><td>Rebind highlighted palette command</td><td>always</td></tr><tr><td><code>⌘F</code> / <code>⌘⇧F</code></td><td>Find in document / search everything</td><td>default-on</td></tr><tr><td><code>⌘⇧K</code></td><td>Navigation switcher</td><td>when journeys need it</td></tr><tr><td><code>⌘P</code></td><td>Preview / inspector</td><td>when journeys need it</td></tr></tbody></table>
+<table><thead><tr><th>Chord</th><th>Surface</th><th>Tier</th></tr></thead><tbody><tr><td data-column="Chord"><code>⌘⇧P</code></td><td data-column="Surface">Command palette</td><td data-column="Tier">always</td></tr><tr><td data-column="Chord"><code>⌘K</code></td><td data-column="Surface">Contextual actions on the selection</td><td data-column="Tier">always</td></tr><tr><td data-column="Chord"><code>⌘,</code></td><td data-column="Surface">Settings</td><td data-column="Tier">always</td></tr><tr><td data-column="Chord"><code>⌘/</code></td><td data-column="Surface">Cheat sheet, works while typing</td><td data-column="Tier">always</td></tr><tr><td data-column="Chord"><code>⌘⇧,</code></td><td data-column="Surface">Rebind highlighted palette command</td><td data-column="Tier">always</td></tr><tr><td data-column="Chord"><code>⌘F</code> / <code>⌘⇧F</code></td><td data-column="Surface">Find in document / search everything</td><td data-column="Tier">default-on</td></tr><tr><td data-column="Chord"><code>⌘⇧K</code></td><td data-column="Surface">Navigation switcher</td><td data-column="Tier">when journeys need it</td></tr><tr><td data-column="Chord"><code>⌘P</code></td><td data-column="Surface">Preview / inspector</td><td data-column="Tier">when journeys need it</td></tr></tbody></table>
 <p><code>⌘K</code> is deliberately not the web's switcher or insert-link. Link moves to <code>⌥⌘K</code> (displaced action keeps its letter, gains a modifier).</p>
 <p class="note">Related elements from the same reference: <a href="list-of-all-commands.html">List of all commands</a>, <a href="command-palette.html">Command palette ⌘⇧P</a>, <a href="keyboard-shortcuts-every-app-keeps-the-same.html">Keyboard shortcuts every app keeps the same</a>, <a href="a-key-for-every-button-and-keys-you-can-change.html">A key for every button, and keys you can change</a>, <a href="shortcut-cheat-sheet.html">Shortcut cheat sheet ⌘/</a>, <a href="mac-menu-bar.html">Mac menu bar</a>, <a href="actions-for-what-you-have-selected.html">Actions for what you have selected ⌘K</a>, <a href="find-and-search.html">Find and search</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

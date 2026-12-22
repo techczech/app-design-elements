@@ -36,13 +36,13 @@ These are checks, not a new promise that every app supports every OS feature. Re
 - Keep purpose headings, core/supplementary roles and command availability shared. The menu arrangement and shortcut typography can follow the OS.
 - Use fallbacks for unsupported materials and effects. Readability, focus and state distinctions must survive their absence. Do not turn a material preference into a framework migration.
 
-## Using Impeccable
+## Optional review with Impeccable
 
-Load app-design-elements and this contract before Impeccable on a desktop app. App work surfaces use its **Operate** mode; documentation uses **Read**. Preserve the current design on a refinement request.
+If you use Impeccable, apply this contract first. App work surfaces use its **Operate** mode; documentation uses **Read**. Preserve the current design on a refinement request.
 
 Use `audit` for located technical defects, `critique` for visual and workflow judgement, and `distill` for unnecessary UI. Start with a bounded window, task or component. The upstream iOS/Android native route does not cover desktop platform acceptance. Electron renderer inspection can supply useful evidence, while native chrome still requires the real host window. On macOS Tauri, record source-only checks when a rendered detector path is unavailable.
 
-Keep the estate's command registry, grouped-command rules, container pattern and two-top-bar rule authoritative. Follow the current harness's permission, delegation, browser and process-preservation rules. Installing this skill does not authorise hooks, a redesign, a release or an app install. Do not run an upstream self-update over a tracked skill import.
+Use the app’s command registry, group commands by purpose and follow the container and two-top-bar rules in [Layout and visual design](layout-and-visual.md). Keep the review within the agreed scope. Review findings alone do not authorise a redesign, installation or release.
 
 For each app, report Mac and Windows results separately: source revision/build, window and mode, dimensions/scaling, evidence type, failures and checks not run. Preserve genuine failures even if the other platform passes.
 

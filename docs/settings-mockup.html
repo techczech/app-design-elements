@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Settings window — A with C's inspector and B's recent changes (locked candidate)</title>
-<meta name="viewport" content="width=1200">
+<title>Settings window — inspector and recent changes (locked candidate)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#e4e5e9;color:#1d1d1f;font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -296,15 +296,38 @@ mark{background:#ffe27a;color:inherit;border-radius:2px;padding:0 1px}
 .mainapp .doc .hd{height:20px;width:50%;background:#c9cbd2;border-radius:3px;margin-bottom:24px}
 </style>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+.page { width:min(100%,1180px); padding-block:1rem; }
+.ident { flex-wrap:wrap; }
+.ident, .fbar { padding-inline:.6rem; overflow-wrap:anywhere; }
+.ident .nm { font-size:1.3rem; }
+.ident .sub, .fbar button { font-size:1rem; }
+.fbar button { max-width:100%; white-space:normal; min-height:36px; }
+.stage-scroll { overflow:auto; max-height:85vh; }
+:focus-visible { outline:3px solid #1753aa !important; outline-offset:-3px; }
+</style>
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/settings-mockup.html">
+<meta name="citation_title" content="Settings window — inspector and recent changes (locked candidate)">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/settings-mockup.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Settings window — inspector and recent changes (locked candidate)">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Settings window — inspector and recent changes (locked candidate)">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/settings-mockup.html">
 </head>
 <body>
 <div class="page">
   <div class="ident">
     <div class="badge">Locked 19 Oct 2026</div>
-    <div><div class="nm">Settings window — A with C's inspector and B's recent changes</div><div class="sub">Shared Settings window for every desktop app, 19 October 2026. Keys 1–9 and 0 switch the first ten frames, Q W E R T Y the rest; ← and → step through all.</div></div>
+    <div><div class="nm">Settings window — inspector and recent changes</div><div class="sub">Shared Settings window for every desktop app. Keys 1–9 and 0 switch the first ten frames, Q W E R T Y the rest; ← and → step through all.</div></div>
   </div>
   <div class="fbar" id="fbar"></div>
-  <div class="stage" id="stage"></div>
+  <div class="stage-scroll" tabindex="0" role="region" aria-label="Settings window"><div class="stage" id="stage"></div></div>
 </div>
 
 <script>
@@ -333,24 +356,25 @@ const SEC={
   publishing:{n:'Publishing',i:'send'},
   recording:{n:'Recording',i:'mic'},
   changes:{n:'Changes',i:'clipboard-list'},
-  about:{n:'About',i:'info'}
+  about:{n:'About and updates',i:'info'}
 };
 /* row: k key, l label, h help line, d inspector description, t type, v value, u unit, def default,
    ch changed, err, dis+why, ag {name,when}, hist [{o,n,who,wn,w,reset}], set example value */
 const PAGES={
+  about:[
+    {h:'Updates',rows:[
+      {k:'updates.checkForNewVersions',l:'Check for updates automatically',h:'Every 24 hours the app reads the release list. The site sees the app name and your internet address. No version, identifier or cookies are sent.',t:'toggle',v:true,def:'On',d:'Check a couple of minutes after launch if the last successful check was at least 24 hours ago, then daily. Wait until presenting or recording ends. Manual checks work even when daily checks are off.'}]}
+  ],
   general:[
     {h:'Opening',rows:[
       {k:'integration.browserLinks',l:'Open files from browser links',t:'toggle',v:true,def:'On',d:'Links to local Markdown files in a browser open in WriteFlex instead of downloading.'},
       {k:'app.launchAtLogin',l:'Launch at login',t:'toggle',v:false,def:'Off',d:'Opens WriteFlex when you log in to this Mac.'},
       {k:'getStarted.showExample',l:'Show the example on the start screen',t:'toggle',v:false,def:'On',d:'The example workspace on the start screen.'}]},
-    {h:'Updates',rows:[
-      {k:'updates.auto',l:'Check for updates automatically',t:'toggle',v:true,def:'On',d:'Checks once a day and when WriteFlex opens.'},
-      {k:'updates.channel',l:'Update channel',t:'choice',v:'Stable',def:'Stable',d:'Stable gets tested releases. Preview gets alpha builds first.'}]},
     {h:'Settings file',transfer:true,rows:[]}
   ],
   appearance:[
     {h:'Theme',rows:[
-      {k:'appearance.theme',l:'Appearance',t:'seg',v:'Light',opts:['Light','Dark'],def:'Light',d:'Light is the default. Dark changes the editor, side panels and this window.'}]},
+      {k:'appearance.theme',l:'Appearance',t:'seg',v:'System',opts:['System','Light','Dark'],def:'System',d:'System follows the computer’s appearance and uses Light if no preference is available.'}]},
     {h:'Text',rows:[
       {k:'appearance.uiSize',l:'Interface text size',h:'Font size of menus and side panels.',t:'choice',v:'Medium',def:'Medium',d:'Font size of menus, side panels and this window. The prose size is set in Editor.'}]},
     {h:'Action bar',rows:[
@@ -362,10 +386,10 @@ const PAGES={
       {k:'agent.model',l:'Model',t:'choice',v:'Claude Sonnet 5.5',def:'Claude Sonnet 5.5',d:'The model the WriteFlex assistant uses for new conversations.'},
       {k:'agent.thinkingLevel',l:'Default reasoning level',t:'choice',v:'Medium',def:'Medium',d:'How long the assistant thinks before answering.'}]},
     {h:'Agent permissions',rows:[
-      {k:'permissions.proseEdits',l:'Propose prose edits',h:'Always staged as suggestions.',t:'toggle',v:true,def:'On',d:'The assistant may propose edits to your text. You accept or reject each one.'},
-      {k:'permissions.createFiles',l:'Create files',t:'toggle',v:true,def:'On',d:'The assistant may create new files in the Workspace.'},
-      {k:'permissions.renameFiles',l:'Rename and move files',t:'toggle',v:false,def:'Off',d:'The assistant may rename and move files in the Workspace.'},
-      {k:'permissions.readWorkspace',l:'Search and read the Workspace',t:'toggle',v:true,def:'On',d:'The assistant may search and read every file in the Workspace.'}]}
+      {k:'permissions.proseEdits',l:'Propose prose edits',h:'Always staged as suggestions.',t:'permission',status:'On',d:'The assistant may propose edits to your text. You accept or reject each one.'},
+      {k:'permissions.createFiles',l:'Create files',t:'permission',status:'On',d:'The assistant may create new files in the Workspace.'},
+      {k:'permissions.renameFiles',l:'Rename and move files',t:'permission',status:'Off',d:'If you allow this, the assistant can rename and move files in the Workspace.'},
+      {k:'permissions.readWorkspace',l:'Search and read the Workspace',t:'permission',status:'On',d:'The assistant may search and read every file in the Workspace.'}]}
   ],
   editor:[
     {h:'Writing',rows:[
@@ -400,7 +424,7 @@ const PAGES={
       {k:'readAloud.paragraphPause',l:'Pause between paragraphs',t:'num',v:'-5',u:'ms',def:'250 ms',err:'Enter a number from 0 to 2000. Still using 250 ms.',d:'Silence between two paragraphs.'},
       {k:'readAloud.cacheFolder',l:'Audio cache folder',t:'path',v:'~/Library/Caches/WriteFlex/audio',def:'~/Library/Caches/WriteFlex/audio',d:'Where generated speech is kept so it plays at once next time.'},
       {k:'shortcut.readAloud',l:'Start or stop read aloud',t:'chord',v:'⌥⌘R',def:'⌥⌘R',d:'The keyboard shortcut. All shortcuts are also in Shortcuts.'},
-      {k:'accounts.speech',l:'Speech service key',t:'secret',def:'None',d:'Key for the online voices. Saved in Keychain, never in the settings file.'}]}
+      {k:'accounts.speech',l:'Speech service key',t:'secret',status:'Not connected'}]}
   ],
   sounds:[
     {h:'Typing sounds',rows:[
@@ -440,15 +464,15 @@ const PAGES={
   ],
   publishing:[
     {h:'Cloudflare Pages',rows:[
-      {k:'publishing.project',l:'Pages project',t:'text',v:'talks-dl',def:'None',d:'The Cloudflare Pages project talks are published to.'},
-      {k:'publishing.domain',l:'Custom domain',t:'text',v:'talks.dlnet.com',def:'None',d:'Optional domain for published talks.'},
+      {k:'publishing.project',l:'Pages project',t:'text',v:'example-slides',def:'None',d:'The Cloudflare Pages project talks are published to.'},
+      {k:'publishing.domain',l:'Custom domain',t:'text',v:'slides.example.com',def:'None',d:'Optional domain for published talks.'},
       {k:'publishing.shortUrls',l:'Short URLs',t:'toggle',v:true,def:'Off',ch:true,d:'Share short links instead of links with the talk name.'}]}
   ],
   recording:[
     {h:'Recording storage',rows:[
       {k:'recording.endpoint',l:'Endpoint',t:'text',v:'https://r2.example.com',def:'None',d:'S3-compatible storage for recordings.'},
       {k:'recording.bucket',l:'Bucket',t:'text',v:'talk-recordings',def:'None',d:'Bucket name.'},
-      {k:'accounts.recording',l:'Access keys',t:'secret',def:'None',d:'Saved in Keychain.'},
+      {k:'accounts.recording',l:'Access keys',t:'secret',status:'Connected'},
       {k:'recording.autoDiscard',l:'Auto-discard under',t:'num',v:'20',u:'s',def:'20 s',d:'Recordings shorter than this are dropped as accidental starts.'}]}
   ]
 };
@@ -459,9 +483,9 @@ const CH_WF=[
   {day:'Yesterday',k:'readAloud.rate',s:'Default speed',sec:'Read aloud',o:'1.0 ×',n:'1.25 ×',w:'16:20',who:'you',wn:'You'},
   {day:'Yesterday',k:'editor.focusMode',s:'Reading focus',sec:'Editor',o:'Off',n:'Paragraph',w:'11:05',who:'ag',wn:'WriteFlex assistant'},
   {day:'Earlier',k:'snapshots.frequency',s:'Checkpoint on close',sec:'Saving & history',o:'Off',n:'Every close',w:'Thu 15 Oct',who:'you',wn:'You',reset:true},
-  {day:'Earlier',k:'readAloud.highlight',s:'Highlight the sentence being read',sec:'Read aloud',o:'On',n:'Off',w:'Sat 10 Oct',who:'you',wn:'You'},
   {day:'Earlier',k:'snapshots.retention',s:'Keep history for',sec:'Saving & history',o:'14 days',n:'30 days',w:'Mon 12 Oct',who:'app',wn:'Update 0.31.0'},
   {day:'Earlier',k:'snapshots.frequency',s:'Checkpoint on close',sec:'Saving & history',o:'Every close',n:'Off',w:'Mon 12 Oct',who:'you',wn:'You'},
+  {day:'Earlier',k:'readAloud.highlight',s:'Highlight the sentence being read',sec:'Read aloud',o:'On',n:'Off',w:'Sat 10 Oct',who:'you',wn:'You'},
   {day:'Earlier',k:'shortcut.goToHeading',s:'Shortcut: Go to heading',sec:'Shortcuts',o:'⇧⌘G',n:'⇧⌘O',w:'Wed 7 Oct',who:'you',wn:'You'}
 ];
 const IMPORT_FILE='WriteFlex Settings 2026-10-17.json';
@@ -480,8 +504,8 @@ const CH_TW=[
   {day:'Earlier',k:'clock.amber',s:'Amber warning',sec:'Presenting',o:'3 min',n:'5 min',w:'Mon 5 Oct',who:'app',wn:'Update 0.40.0'}
 ];
 const SHORT=[
-  {h:'Writing',rows:[['Typewriter mode','⌘T','editor.typewriter'],['Reading focus','⌃⌘F','editor.focusMode'],['Insert link','⌘K','editor.insertLink']]},
-  {h:'Navigation',rows:[['Open quickly','⌘P'],['Go to heading','⇧⌘O'],['Next document','⌥⌘]']]},
+  {h:'Writing',rows:[['Typewriter mode','⌘T','editor.typewriter'],['Reading focus','⌃⌘F','editor.focusMode'],['Insert link','⌥⌘K','editor.insertLink']]},
+  {h:'Navigation',rows:[['Open quickly','⌘⇧K'],['Go to heading','⇧⌘O'],['Next document','⌥⌘]']]},
   {h:'Read aloud',rows:[['Start or stop read aloud','⌥⌘R'],['Skip sentence','⌥⌘→']]}
 ];
 
@@ -495,7 +519,7 @@ const FRAMES=[
  {k:'6',n:'Changes',st:{app:'writeflex',sec:'changes',selChange:0}},
  {k:'7',n:'Shortcuts',st:{app:'writeflex',sec:'shortcuts'}},
  {k:'8',n:'Accounts and keys',st:{app:'writeflex',sec:'accounts'}},
- {k:'9',n:'About and Reset all',st:{app:'writeflex',sec:'about',dialog:'reset'}},
+ {k:'9',n:'About and updates',st:{app:'writeflex',sec:'about',dialog:'reset'}},
  {k:'0',n:'Same window: TalkWeaver',st:{app:'talkweaver',sec:'presenting',sel:'clock.darkAmber'}},
  {k:'q',n:'App menu: Settings… ⌘,',st:{app:'writeflex',menu:true}},
  {k:'w',n:'Changes: empty',st:{app:'writeflex',sec:'changes',emptyChanges:true}},
@@ -529,7 +553,11 @@ function whoTag(who,wn){
   const m={ag:['ag','bot'],you:['you','user'],app:['app','package'],imp:['imp','file-down']}[who];
   return `<span class="tag ${m[0]}">${ic(m[1])}${esc(wn)}</span>`;
 }
+function isPermission(r){
+  return r.t==='permission'||r.k?.startsWith('permissions.');
+}
 function control(r){
+  if(isPermission(r)) return `<span class="secv">${ic('lock')}${esc(r.status)}</span>`;
   switch(r.t){
     case 'toggle': return `<span class="tg ${r.v?'on':''}" onclick="event.stopPropagation();this.classList.toggle('on')"><i></i></span>`;
     case 'choice': return `<span class="sel2"><span>${esc(r.v)}</span>${ic('chevrons-up-down')}</span>`;
@@ -538,7 +566,7 @@ function control(r){
     case 'num': return `<span class="num ${r.err?'bad':''}"><input value="${esc(r.v)}"><span class="u">${esc(r.u||'')}</span><span class="st">${ic('chevrons-up-down')}</span></span>`;
     case 'path': return `<span class="path">${ic('folder')}<span>${esc(r.v)}</span></span><button class="btn">Choose…</button>`;
     case 'chord': return `<span class="kbd">${r.v}</span>`;
-    case 'secret': return `<span class="secv"><b>••••••••</b>${ic('lock')}Saved in Keychain</span><button class="btn">Replace…</button>`;
+    case 'secret': return `<span class="secv">${esc(r.status)}</span><button class="btn">Replace…</button>`;
     case 'button': return `<span class="secv">${esc(r.v)}</span><button class="btn">${esc(r.btn)}</button>`;
   }
 }
@@ -550,11 +578,11 @@ function rowHtml(r0,q,selKey){
   else if(r.ch&&r.agBy) marks=`<span class="tag ag">${ic('bot')}Changed by ${esc(r.agBy)}</span>`;
   else if(r.ch) marks=`<span class="tag chg">Changed</span>`;
   let help=r.h?`<div class="h">${hl(r.h,q)}</div>`:'';
-  if(r.ch&&!r.ag&&!r.h) help=`<div class="h">Default: ${esc(r.def)}</div>`;
+  if(r.ch&&!isPermission(r)&&!r.ag&&!r.h) help=`<div class="h">Default: ${esc(r.def)}</div>`;
   if(r.ag) help=`<div class="alink">${ic('arrow-right')}<a>Open this entry in Changes</a><span style="color:#6b6f78">· was ${esc(r.hist[0].o)}</span></div>`;
   const err=r.err?`<div class="h e">${ic('circle-alert')}${esc(r.err)}</div>`:'';
   const why=r.dis?`<div class="h d">${ic('lock')}${esc(r.why)}</div>`:'';
-  const reset=r.ch?`<button class="rst">${ic('rotate-ccw')}Reset</button>`:'';
+  const reset=r.ch&&!isPermission(r)?`<button class="rst">${ic('rotate-ccw')}Reset</button>`:'';
   return `<div class="${cls.join(' ')}" data-k="${r.k}"><div class="lab"><div class="t">${hl(r.l,q)}${marks}</div>${help}${err}${why}</div><div class="ctl">${reset}${control(r)}</div></div>`;
 }
 function transferCard(){
@@ -564,10 +592,10 @@ function transferCard(){
 function cardsHtml(sec,selKey){
   return PAGES[sec].map(c=>c.transfer?transferCard():`<div class="card"><div class="ch">${esc(c.h)}</div>${c.rows.map(r=>rowHtml(r,'',selKey)).join('')}</div>`).join('');
 }
-function changedCount(sec){return (PAGES[sec]||[]).reduce((a,c)=>a+c.rows.filter(r=>r.ch).length,0)}
+function changedCount(sec){return (PAGES[sec]||[]).reduce((a,c)=>a+c.rows.filter(r=>r.ch&&!isPermission(r)).length,0)}
 function searchRows(q){
   q=q.toLowerCase(); const out={};
-  SHARED.concat(app().sections).forEach(sec=>{
+  SHARED.concat(app().sections,'about').forEach(sec=>{
     (PAGES[sec]||[]).forEach(c=>c.rows.forEach(r=>{
       const hay=(r.l+' '+(r.h||'')+' '+SEC[sec].n).toLowerCase();
       if(hay.includes(q)) (out[sec]=out[sec]||[]).push(r);
@@ -581,15 +609,22 @@ function inspHead(title,icon){return `<h4>${ic(icon)}${title}</h4>`}
 function settingInspector(key){
   const f=findRow(key); if(!f) return recentPanel();
   const r=liveRow(f.r); const a=app();
+  if(isPermission(r)) return inspHead('Inspector','panel-right')+`<div class="ib">
+    <div><div class="nm">${esc(r.l)}</div><div class="where">${ic('lock')}Agent permissions</div></div>
+    <p>${esc(r.d)}</p>
+    <div class="kv"><div><span>Current</span><b>${esc(r.status)}</b></div></div>
+    <p>In Settings, you must approve each change to this permission. Agents cannot change it. Reset, Undo and imports leave it unchanged.</p>
+  </div>`;
+  if(r.t==='secret') return inspHead('Inspector','panel-right')+`<div class="ib">
+    <div class="nm">${esc(r.l)}</div><div class="kv"><div><span>Status</span><b>${esc(r.status)}</b></div></div>
+    <div class="perm">${ic('shield-off')}Agents can see only the connection state.</div></div>`;
   const hist=r.hist||[];
   const hh=hist.length?hist.map((h,i)=>`<div><div>${h.reset?'<span class="tag rs">'+ic('rotate-ccw')+'Reset</span> ':''}<span class="o">${esc(h.o)}</span> <span class="arrow">→</span> <b>${esc(h.n)}</b></div><div class="l2">${whoTag(h.who,h.wn)}<span>${i===0&&r.ag?'just now':esc(h.w)}</span></div></div>`).join('')
     :`<div style="color:#6b6f78">Never changed</div>`;
-  const cur=r.t==='toggle'?(r.v?'On':'Off'):r.t==='secret'?'Saved in Keychain':r.t==='num'?(r.err?esc(r.def)+' (kept)':esc(r.v)+' '+esc(r.u||'')):esc(r.v);
+  const cur=r.t==='toggle'?(r.v?'On':'Off'):r.t==='num'?(r.err?esc(r.def)+' (kept)':esc(r.v)+' '+esc(r.u||'')):esc(r.v);
   const last=hist[0];
   const setv=r.set||(r.t==='toggle'?(r.v?'false':'true'):r.t==='num'?r.v:r.t==='path'?'"~/Documents"':r.t==='chord'?'"Alt+Cmd+R"':'"…"');
-  const cmd=r.t==='secret'
-    ?`<div class="perm">${ic('shield-off')}Agents can see whether a key is saved, never its value.</div>`
-    :`<div class="code">${ic('terminal')}<span>${a.cli} settings set ${r.k} ${esc(setv)}</span>${ic('copy')}</div>
+  const cmd=`<div class="code">${ic('terminal')}<span>${a.cli} settings set ${r.k} ${esc(setv)}</span>${ic('copy')}</div>
       <div class="code">${ic('terminal')}<span>${a.cli} settings reset ${r.k}</span>${ic('copy')}</div>`;
   return inspHead('Inspector','panel-right')+`<div class="ib">
     <div><div class="nm">${esc(r.l)}</div><div class="where">${ic('layout-list')}${esc(SEC[f.sec].n)} › ${esc(f.card)}</div></div>
@@ -604,9 +639,12 @@ function settingInspector(key){
     <div><div class="subh">Agent command</div>${cmd}</div>
   </div>`;
 }
+function historyReset(c){
+  return isPermission(c)?'':`<button class="rst">${ic('rotate-ccw')}Reset</button>`;
+}
 function recentPanel(){
   const list=changes().slice(0,5);
-  const items=list.map(c=>`<div class="rci"><div class="s">${esc(c.s)}</div><button class="rst">${ic('rotate-ccw')}Reset</button><div class="v">${c.reset?'<span class="tag rs">'+ic('rotate-ccw')+'Reset</span> ':''}<span class="o">${esc(c.o)}</span> <span class="arrow">→</span> ${esc(c.n)}</div>
+  const items=list.map(c=>`<div class="rci"><div class="s">${esc(c.s)}</div>${historyReset(c)}<div class="v">${c.reset?'<span class="tag rs">'+ic('rotate-ccw')+'Reset</span> ':''}<span class="o">${esc(c.o)}</span> <span class="arrow">→</span> ${esc(c.n)}</div>
     <div class="l2">${whoTag(c.who,c.wn)}<span>${c.day==='Earlier'?esc(c.w):c.day+' '+esc(c.w)}</span></div></div>`).join('');
   return inspHead('Recent changes','history')+`<div class="rc">${items}</div><div class="rcfoot"><button class="btn">${ic('list')}All changes (${changes().length})</button></div>`;
 }
@@ -614,9 +652,9 @@ function shortcutInspector(){
   return inspHead('Inspector','panel-right')+`<div class="ib">
     <div><div class="nm">Insert link</div><div class="where">${ic('layout-list')}Shortcuts › Writing</div></div>
     <p>Turns the selected text into a link.</p>
-    <div class="kv"><div><span>Default</span><b>⌘K</b></div><div><span>Current</span><b>⌘K</b></div><div><span>Changed by</span><span class="tag none">Never changed</span></div></div>
+    <div class="kv"><div><span>Default</span><b>⌥⌘K</b></div><div><span>Current</span><b>⌥⌘K</b></div><div><span>Changed by</span><span class="tag none">Never changed</span></div></div>
     <div><div class="subh">Also shown in</div><div class="kv"><div><span>Menu</span><b>Format › Insert link</b></div><div><span>Command palette</span><b>Yes</b></div></div></div>
-    <button class="btn dis" style="align-self:flex-start">${ic('rotate-ccw')}Reset to ⌘K</button>
+    <button class="btn dis" style="align-self:flex-start">${ic('rotate-ccw')}Reset to ⌥⌘K</button>
     <div><div class="subh">Agent command</div>
       <div class="code">${ic('terminal')}<span>writeflex settings set shortcut.insertLink "Cmd+L"</span>${ic('copy')}</div>
       <div class="code">${ic('terminal')}<span>writeflex settings reset shortcut.insertLink</span>${ic('copy')}</div></div>
@@ -627,10 +665,10 @@ function accountInspector(){
     <div><div class="nm">Readwise</div><div class="where">${ic('layout-list')}Accounts and keys › Services</div></div>
     <div class="kv"><div><span>Status</span><b>Not connected</b></div><div><span>Stored in</span><b>Keychain</b></div><div><span>In settings file</span><b>No</b></div></div>
     <div><div class="subh">Used by</div><div class="kv"><div><span>Library</span><b>Import highlights</b></div><div><span>Reading Room</span><b>Show highlights</b></div></div></div>
-    <div><div class="subh">History</div><div class="hist"><div><div>Key removed</div><div class="l2">${whoTag('you','You')}<span>Tue 6 Oct</span></div></div></div></div>
+    <div><div class="subh">History</div><div class="hist"><div><div>Connected → Not connected</div></div></div></div>
     <div><div class="subh">Agent command</div>
       <div class="code">${ic('terminal')}<span>writeflex settings get accounts.readwise --json</span>${ic('copy')}</div>
-      <div class="perm">${ic('shield-off')}Agents can see whether a key is saved, never its value.</div></div>
+      <div class="perm">${ic('shield-off')}Agents can see only the connection state.</div></div>
   </div>`;
 }
 function importBatchInspector(){
@@ -638,7 +676,6 @@ function importBatchInspector(){
     <div><div class="nm">Import from file</div><div class="where">${ic('file-json')}${esc(IMPORT_FILE)}</div></div>
     <div class="kv"><div><span>Imported</span><b>Today 10:52</b></div><div><span>Exported from</span><b>MacBook Air</b></div><div><span>Exported on</span><b>Sat 17 Oct 18:04</b></div><div><span>Changed</span><b>6 settings</b></div><div><span>Skipped</span><b>1 setting</b></div></div>
     <div><div class="subh">Skipped</div><div class="hist"><div><div><b>Workspace folder</b></div><div style="color:#7a5200;margin-top:2px">${esc(IMPORT_SKIPPED.v)} is not on this Mac.</div></div></div></div>
-    <button class="btn" style="align-self:flex-start">${ic('undo-2')}Undo import</button>
     <div><div class="subh">Agent command</div>
       <div class="code">${ic('terminal')}<span>writeflex settings import "~/Downloads/${esc(IMPORT_FILE)}"</span>${ic('copy')}</div>
       <div class="code">${ic('terminal')}<span>writeflex settings undo-import --last</span>${ic('copy')}</div></div>
@@ -682,6 +719,7 @@ function pane(){
   const st=S.st;
   if(st.q) return searchPane(st.q);
   const sec=st.sec, d=SEC[sec];
+  if(sec==='about') return aboutPane();
   if(PAGES[sec]){
     const n=changedCount(sec)+(st.live&&sec==='saving'?0:0);
     return `<div class="phead">${ic(d.i)}<h1>${d.n}</h1>${n?`<span class="meta">${n} changed from default</span><button class="btn">${ic('rotate-ccw')}Reset section…</button>`:''}</div><div class="pscroll" id="ps">${cardsHtml(sec,st.sel)}</div>`;
@@ -689,7 +727,6 @@ function pane(){
   if(sec==='changes') return changesPane();
   if(sec==='shortcuts') return shortcutsPane();
   if(sec==='accounts') return accountsPane();
-  if(sec==='about') return aboutPane();
 }
 function searchPane(q){
   const res=searchRows(q), secs=Object.keys(res), total=secs.reduce((a,s)=>a+res[s].length,0);
@@ -703,7 +740,7 @@ function changeRow(c,i,cls=''){
   return `<div class="cr ${c.reset?'isr':''} ${cls}">
     <div class="s"><div><b>${esc(c.s)}</b><small>${esc(c.sec)}</small></div><div class="c">${c.reset?`<span class="tag rs">${ic('rotate-ccw')}Reset</span>`:''}<span class="o">${esc(c.o)}</span>${ic('arrow-right')}<span class="nw">${esc(c.n)}</span></div></div>
     <div class="who">${whoTag(c.who,c.wn)}<small>${esc(when)}</small></div>
-    <div><button class="rst">${ic('rotate-ccw')}Reset</button></div></div>`;
+    <div>${historyReset(c)}</div></div>`;
 }
 function changesPane(){
   const st=S.st, empty=st.emptyChanges, list=changes();
@@ -731,7 +768,7 @@ function shortcutsPane(){
   const filt=`<div class="tool"><div class="search2">${ic('search')}<input placeholder="Search commands"></div></div>`;
   const cards=SHORT.map(g=>`<div class="card"><div class="ch">${g.h}</div>${g.rows.map(([n,k])=>{
     if(n==='Reading focus') return `<div class="cmd ch2"><div class="lab">${n}</div><span class="kbd conf">⌘T</span><div class="conf-box">${ic('circle-alert')}<span>⌘T is used by Typewriter mode.</span><span class="sp"></span><button class="btn">${ic('arrow-left-right')}Swap</button><button class="btn">Replace</button><button class="btn">Cancel</button></div></div>`;
-    if(n==='Insert link') return `<div class="cmd cap"><div class="lab">${n}<small>Default ⌘K</small></div><span class="kbd rec">Press new shortcut…</span><button class="btn">Cancel</button></div>`;
+    if(n==='Insert link') return `<div class="cmd cap"><div class="lab">${n}<small>Default ⌥⌘K</small></div><span class="kbd rec">Press new shortcut…</span><button class="btn">Cancel</button></div>`;
     if(n==='Go to heading') return `<div class="cmd"><div class="lab" style="display:flex;gap:7px;align-items:center">${n}<span class="tag chg">Changed</span></div><button class="rst">${ic('rotate-ccw')}Reset</button><span class="kbd">${k}</span></div>`;
     return `<div class="cmd"><div class="lab">${n}</div><span class="kbd">${k}</span></div>`;
   }).join('')}</div>`).join('');
@@ -744,17 +781,18 @@ function accountsPane(){
     ${svc('bot','Anthropic','ok',ic('circle-check')+'Signed in · plan subscription',`<button class="btn">Sign out</button>`)}</div>
     <div class="card"><div class="ch">Services</div>
     ${svc('book-marked','Readwise','no',ic('circle-dashed')+'Not connected',``,
-      `<div class="keyform"><div class="line"><input class="txt" value="••••••••••••••••••"><button class="btn pri">Add key</button><button class="btn">Cancel</button></div><div class="sv">${ic('lock')}Saved in Keychain. The key is not shown again.</div></div>`,'sel')}
+      `<div class="keyform"><div class="line"><input class="txt" readonly aria-label="Example key field" value="••••••••••••••••••"><button class="btn pri">Add key</button><button class="btn">Cancel</button></div><div class="sv">${ic('lock')}Saved in Keychain. The key is not shown again.</div></div>`,'sel')}
     ${svc('audio-lines','Speech service','bad',ic('circle-x')+'Key rejected by the service.',`<button class="btn pri">${ic('refresh-cw')}Replace key…</button><button class="btn dng">${ic('trash-2')}Remove</button>`)}
     </div></div>`;
 }
 function aboutPane(){
   const a=app();
-  const head=`<div class="phead">${ic('info')}<h1>About</h1></div>`;
+  const head=`<div class="phead">${ic('info')}<h1>About and updates</h1></div>`;
   return head+`<div class="pscroll"><div class="card"><div class="ch">Version</div>
-    <div class="abouthead"><div class="ap">${ic(a.icon)}</div><div style="flex:1"><b>${a.name}</b><div style="color:#6b6f78;margin-top:2px">Version ${a.version} (build ${a.build})</div></div><button class="btn">${ic('copy')}Copy version</button></div></div>
+    <div class="abouthead"><div class="ap">${ic(a.icon)}</div><div style="flex:1"><b>${a.name}</b><div style="color:#6b6f78;margin-top:2px">Version ${a.version} (build ${a.build}) · Direct download</div></div><button class="btn">${ic('copy')}Copy version</button></div></div>
     <div class="card"><div class="ch">Updates</div>
-    <div class="row"><div class="lab"><div class="t" style="color:#177a3a">${ic('circle-check')}${a.name} is up to date</div><div class="h">Last checked today at 09:41.</div></div><div class="ctl"><button class="btn">${ic('refresh-cw')}Check for updates</button></div></div></div>
+    ${rowHtml(PAGES.about[0].rows[0],'',S.st.sel)}
+    <div class="row"><div class="lab"><div class="t" style="color:#177a3a">${ic('circle-check')}You have the newest version.</div><div class="h">Version ${a.version} · Checked today at 09:41.</div></div><div class="ctl"><button class="btn">${ic('refresh-cw')}Check for Updates…</button></div></div></div>
     <div class="card"><div class="ch">Reset</div>
     <div class="row"><div class="lab"><div class="t">Reset all settings</div><div class="h">5 settings and 1 shortcut differ from their defaults.</div></div><div class="ctl"><button class="btn dng">${ic('rotate-ccw')}Reset all settings…</button></div></div></div></div>`;
 }
@@ -789,7 +827,7 @@ function menubar(name,open){
   return `<div class="menubar"><span class="m ap ${open?'open':''}">${name}</span><span class="m">File</span><span class="m">Edit</span><span class="m">Format</span><span class="m">View</span><span class="m">Window</span><span class="m">Help</span><span class="sp"></span><span class="m">Mon 19 Oct 10:52</span></div>`;
 }
 function appMenu(name){
-  return `<div class="appmenu"><div>About ${name}</div><hr><div class="hl"><span>Settings…</span><span>⌘,</span></div><div><span>Export Settings…</span><span></span></div><div><span>Import Settings…</span><span></span></div><hr><div class="dim"><span>Services</span><span>›</span></div><hr><div><span>Hide ${name}</span><span>⌘H</span></div><div><span>Hide Others</span><span>⌥⌘H</span></div><div class="dim"><span>Show All</span><span></span></div><hr><div><span>Quit ${name}</span><span>⌘Q</span></div></div>`;
+  return `<div class="appmenu"><div>About ${name}</div><div>Check for Updates…</div><hr><div class="hl"><span>Settings…</span><span>⌘,</span></div><div><span>Export Settings…</span><span></span></div><div><span>Import Settings…</span><span></span></div><hr><div class="dim"><span>Services</span><span>›</span></div><hr><div><span>Hide ${name}</span><span>⌘H</span></div><div><span>Hide Others</span><span>⌥⌘H</span></div><div class="dim"><span>Show All</span><span></span></div><hr><div><span>Quit ${name}</span><span>⌘Q</span></div></div>`;
 }
 function mainApp(name){
   return `<div class="mainapp"><div class="tb"><div class="lights"><i></i><i></i><i></i></div><div class="tt">Chapter 3 draft — ${name}</div></div><div class="doc"><div class="hd"></div>${Array.from({length:18},(_,i)=>`<div class="ln" style="width:${i%5===4?'60%':'100%'}"></div>`).join('')}</div></div>`;
@@ -800,7 +838,7 @@ function render(){
   const f=FRAMES[S.frame]; S.st=Object.assign({},f.st); const st=S.st, a=app();
   document.querySelectorAll('#fbar button').forEach((b,i)=>b.classList.toggle('on',i===S.frame));
   const stage=$('#stage');
-  if(st.menu){ stage.innerHTML=menubar(a.name,true)+appMenu(a.name)+mainApp(a.name); lucide.createIcons(); return; }
+  if(st.menu){ stage.innerHTML=menubar(a.name,true)+appMenu(a.name)+mainApp(a.name); window.lucide?.createIcons(); return; }
   stage.innerHTML=menubar(a.name,false)+`<div class="win">
     <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><div class="tt">Settings</div></div>
     <div class="body">
@@ -809,7 +847,7 @@ function render(){
         <div class="navwrap" id="nav"></div>
         <div class="sidefoot">
           <div class="nav" data-sec="changes">${ic('clipboard-list')}<span class="n">Changes</span><span id="cb"></span></div>
-          <div class="nav" data-sec="about">${ic('info')}<span class="n">About</span></div>
+          <div class="nav" data-sec="about">${ic('info')}<span class="n">About and updates</span></div>
         </div>
       </div>
       <div class="pane" id="pane"></div>
@@ -823,7 +861,7 @@ function refresh(){
   $('#cb').outerHTML=`<span id="cb">${changesBadge()}</span>`;
   $('.search').classList.toggle('has',!!st.q);
   document.querySelectorAll('.sidefoot .nav').forEach(n=>n.classList.toggle('sel',!st.q&&st.sec===n.dataset.sec));
-  wire(); lucide.createIcons();
+  wire(); window.lucide?.createIcons();
   const ps=$('#ps'); if(ps&&st.scrollEnd) ps.scrollTop=ps.scrollHeight;
 }
 function wire(){

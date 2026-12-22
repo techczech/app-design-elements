@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings history - App design elements</title>
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/settings-history.html">
+<meta name="citation_title" content="Settings history">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/settings-history.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="Settings history">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="Settings history">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/settings-history.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="elements/list-of-all-commands.html"><span class="n">1</span> List of all commands</a>
@@ -31,28 +46,30 @@
 <div class="nav-h">More</div>
 <a href="use-with-your-agent.html">Use with your agent</a>
 <a href="skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>Settings history</h1>
 <p>Most apps have a settings window. I have not found an app that keeps a history of its settings, so this page describes the pattern for anyone who wants to add one to their own app.</p>
-<p>Every change to a setting is recorded with the old value, the new value, when it happened and who made it. Who is one of four: you, a named AI agent, an app update, or an import from a settings file.</p>
+<p>Every change to an ordinary setting is recorded with the old value, the new value, when it happened and who made it. Who is one of four: you, a named AI agent, an app update, or an import from a settings file. For accounts, only a change of connection state is recorded.</p>
 <h2>What you see in the window</h2>
-<p>When you open Settings and have not selected anything, the right-hand column lists the recent changes, each with its old and new value, who made it and when.</p>
+<p>When you open Settings and have not selected anything, the right-hand column lists the recent changes, with the previous and new values, who made the change and when. For an account you see only the change of connection state.</p>
 <figure><img src="images/frame-01.png" alt="The Settings window on opening, with recent changes listed on the right"><figcaption>The Settings window on opening, with recent changes listed on the right</figcaption></figure>
 <p>Select a setting and the same column shows the history of that one setting. If an agent has just changed a setting, its row is marked "Changed by" the agent's name, with a link to the entry.</p>
 <figure><img src="images/frame-05.png" alt="A setting an agent has just changed, with its history on the right"><figcaption>A setting an agent has just changed, with its history on the right</figcaption></figure>
 <p>The Changes page lists everything, newest first. You can filter it by You, Agents, App updates or Imports, and by setting.</p>
 <figure><img src="images/frame-06.png" alt="The Changes page, with filters by who made the change"><figcaption>The Changes page, with filters by who made the change</figcaption></figure>
 <h2>What you can do with it</h2>
-<p>Each entry has a Reset button that puts that one setting back to its earlier value. You can also reset a whole section, or everything. Before you agree, the window tells you how many settings will change. Every reset is recorded as an entry of its own, so a reset can be traced too.</p>
+<p>Reset restores an ordinary setting to its default. Undo restores the value it had just before the change. You can reset a section or all ordinary settings without affecting your connections or agent permissions. Before you agree, the window tells you how many settings will change. Every reset is recorded as an entry of its own, so a reset can be traced too.</p>
 <p>An import from a settings file appears in Changes as one group of entries, with a single Undo import button. Undo puts back every setting the import changed, except any you have changed again since.</p>
 <figure><img src="images/frame-15.png" alt="Changes after an import, shown as one group with Undo import"><figcaption>Changes after an import, shown as one group with Undo import</figcaption></figure>
 <h2>Why it matters</h2>
-<p>An agent can read and change settings in the same way you can. With a history, its change is visible, shows the agent's name and can be reversed. You do not have to remember what a setting used to be.</p>
+<p>Only you can approve changes to agent permissions in Settings. An agent can read and change ordinary settings in the same way you can. With a history, its change is visible, shows the agent's name and can be reversed. You do not have to remember what a setting used to be.</p>
 <p>Settings also move between Macs by hand: you export a file on one and import it on the other. The import is recorded as a group, so you can see what it changed and undo it.</p>
 <p>The history never records account keys. They stay in the Mac's Keychain, and they are left out of exported files.</p>
 <h2>Rules for building it</h2>
-<ul><li>Record one entry for each setting changed. Changing a setting to the value it already has records nothing.</li><li>Always record who made the change, whether it came from the window, an agent, an update or an import.</li><li>Treat a reset as a change and record it too.</li><li>Limit the size of the history. Keep the most recent 300 entries, and never cut an import in the middle.</li><li>When the settings file is damaged, set it aside under a new name, start from the defaults, and record the repair as an entry.</li><li>Keep account keys out of the history and out of exported files.</li></ul>
+<ul><li>Record one entry for each ordinary setting changed. Changing a setting to the value it already has records nothing.</li><li>For ordinary settings, record who made the change, whether it came from the window, an agent, an update or an import.</li><li>Treat a reset as a change and record it too.</li><li>Limit the size of the history. Keep the most recent 300 entries, and never cut an import in the middle.</li><li>When the settings file is damaged, set it aside under a new name, start from the defaults, and record the repair as an entry.</li><li>For accounts, show only changes of connection state. Never include keys in history or exports, and never offer Reset or Undo for a connection.</li></ul>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>

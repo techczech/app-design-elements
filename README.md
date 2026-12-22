@@ -27,12 +27,16 @@ The notices identify conceptual learning and independently rewritten criteria se
 
 ## Current external complements
 
-**Impeccable** is the first external UI-review tool, normally using its Operate mode for app surfaces. **Microsoft's WinUI skills** complement it for Windows-specific work in their stated framework scope. The WinUI design/code-review instructions do not apply wholesale to Electron or Tauri. Installing the instruction files does not install Windows prerequisites or establish Windows runtime acceptance.
+**Impeccable** is an optional external UI-review tool, normally using its Operate mode for app surfaces. **Microsoft's WinUI skills** complement it for Windows-specific work in their stated framework scope. The WinUI design/code-review instructions do not apply wholesale to Electron or Tauri. Installing the instruction files does not install Windows prerequisites or establish Windows runtime acceptance.
 
-The Mac-and-Windows platform contract and the app-patterns rules remain the product requirements. External reviews provide evidence and suggestions against them. No complete third-party skill pack is embedded in these requirements.
+Use the [Mac and Windows contract](references/cross-platform-desktop.md) and the requirements in [SKILL.md](SKILL.md) to assess the result. External reviews provide evidence and suggestions against them. No complete third-party skill pack is embedded in these requirements.
 
-## Publication
+## Installation and use
 
-This README, THIRD-PARTY-NOTICES.md and third-party-licenses/ are distributable parts of the skill and must travel together in a published copy. Private provenance files and raw research are not substitutes: the publishing workflow intentionally excludes PROVENANCE.md and private design records. The external skill installations remain private and have no publishing manifests.
+Download this repository and keep [SKILL.md](SKILL.md) and its [references](references/) together in a folder named `app-design-elements`. Add the folder to the skills directory supported by your agent, or open the Markdown files directly. Start with the element list in SKILL.md and follow the references for the feature you are building or reviewing. The external review tools are optional.
 
-Publication still uses the existing review-and-approval workflow. This documentation update does not publish a new public version.
+The [illustrated guide](https://techczech.github.io/app-design-elements/) covers the original 16 elements. SKILL.md covers all 23. The Settings mockup loads its icons from unpkg. See the [dependency details](THIRD-PARTY-NOTICES.md#settings-mockup-icons).
+
+## Redistribution
+
+Keep this README, [LICENSE](LICENSE), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [third-party-licenses/](third-party-licenses/) together when redistributing the skill. Preserve the original credits and the notices for each upstream work.

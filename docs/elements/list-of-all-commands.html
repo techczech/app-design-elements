@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List of all commands - App design elements</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://techczech.github.io/app-design-elements/elements/list-of-all-commands.html">
+<meta name="citation_title" content="List of all commands">
+<meta name="citation_author" content="Lukeš, Dominik">
+<meta name="citation_public_url" content="https://techczech.github.io/app-design-elements/elements/list-of-all-commands.html">
+<meta name="citation_language" content="en">
+<meta name="DC.type" content="webpage">
+<meta name="DC.title" content="List of all commands">
+<meta name="DC.creator" content="Lukeš, Dominik">
+<meta name="DC.publisher" content="App design elements">
+<meta name="DC.language" content="en-GB">
+<meta property="og:site_name" content="App design elements">
+<meta property="og:title" content="List of all commands">
+<meta property="og:url" content="https://techczech.github.io/app-design-elements/elements/list-of-all-commands.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav class="side" aria-label="Site">
-<div class="brand">App design elements</div>
+<details class="navbox" open>
+<summary class="brand">App design elements</summary>
 <a href="../index.html">Home</a>
 <div class="nav-h">Elements</div>
 <a href="../elements/list-of-all-commands.html" aria-current="page"><span class="n">1</span> List of all commands</a>
@@ -31,8 +46,9 @@
 <div class="nav-h">More</div>
 <a href="../use-with-your-agent.html">Use with your agent</a>
 <a href="../skill.html">Read the skill</a>
+</details>
 </nav>
-<main class="">
+<main id="main" tabindex="-1" class="">
 <h1>1. List of all commands</h1>
 <p class="rule">Every action has a name in plain words and, where it has one, a keyboard shortcut; the palette, menus, cheat sheet and shortcut settings are all built from this list.</p>
 <h2 class="detail">The rule in detail</h2>
@@ -40,5 +56,6 @@
 <ul><li>Each command: <code>id</code>, user-facing <code>name</code> (the user's words, grouped by what they are doing), <code>defaultChord</code> or explicit none, <code>when</code>/availability, <code>run</code>, <code>menu</code> placement (menu, group, order) or <code>noMenu</code> with a reason, and a class (content / view / settings / chrome) for agent access.</li><li>Readers generated from it: palette, cheat sheet, Settings › Shortcuts, menu bar, agent operation list. Nothing hand-copies a chord.</li><li>Shipping a command keyless is fine; shipping it unfindable is not.</li></ul>
 <p class="note">Related elements from the same reference: <a href="command-palette.html">Command palette ⌘⇧P</a>, <a href="keyboard-shortcuts-every-app-keeps-the-same.html">Keyboard shortcuts every app keeps the same</a>, <a href="a-key-for-every-button-and-keys-you-can-change.html">A key for every button, and keys you can change</a>, <a href="shortcut-cheat-sheet.html">Shortcut cheat sheet ⌘/</a>, <a href="mac-menu-bar.html">Mac menu bar</a>, <a href="actions-for-what-you-have-selected.html">Actions for what you have selected ⌘K</a>, <a href="switcher-and-preview-panel.html">Switcher ⌘⇧K and preview panel ⌘P</a>, <a href="find-and-search.html">Find and search</a>.</p>
 </main>
+<script>if(matchMedia("(max-width:52rem)").matches){var d=document.querySelector(".navbox");if(d)d.open=false}</script>
 </body>
 </html>
